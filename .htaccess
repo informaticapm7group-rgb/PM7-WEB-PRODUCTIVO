@@ -11,6 +11,5 @@ RedirectMatch 301 ^/servicios/scada-y-supervision-remota/?$ https://pm7group.net
 RedirectMatch 301 ^/servicios/sostenibilidad-y-energia/?$ https://pm7group.net/soluciones
 RedirectMatch 301 ^/servicios/?$ https://pm7group.net/soluciones
 RedirectMatch 301 ^/nosotros/?$ https://pm7group.net/nosotros
-RedirectMatch 301 ^/contacto/?$ https://pm7group.net/contacto
 RedirectMatch 301 ^/solicita-asesoria/?$ https://pm7group.net/contacto
 RedirectMatch 301 ^/blog/?$ https://pm7group.net/
