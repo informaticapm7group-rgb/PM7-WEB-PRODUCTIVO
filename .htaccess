@@ -1,6 +1,18 @@
+DirectorySlash Off
 RewriteEngine On
+
+# Apache is behind an nginx proxy: %{HTTPS} is never "on" and relative redirects come out as http://, so every redirect uses an absolute https URL.
 RewriteCond %{HTTP_HOST} ^(www\.)?pm7\.cl$ [NC]
 RewriteRule ^(.*)$ https://pm7group.net/$1 [R=301,L]
+
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^(.*)$ https://pm7group.net/$1 [R=301,L]
+
+RewriteRule ^(.+)/$ https://pm7group.net/$1 [R=301,L]
+
+# Prerendered routes live in <route>/index.html; serve them without the trailing-slash redirect.
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ /$1/index.html [L]
 
 ErrorDocument 404 /404/index.html
 
@@ -10,6 +22,5 @@ RedirectMatch 301 ^/servicios/robotica-industrial/?$ https://pm7group.net/soluci
 RedirectMatch 301 ^/servicios/scada-y-supervision-remota/?$ https://pm7group.net/soluciones/software-y-digitalizacion
 RedirectMatch 301 ^/servicios/sostenibilidad-y-energia/?$ https://pm7group.net/soluciones
 RedirectMatch 301 ^/servicios/?$ https://pm7group.net/soluciones
-RedirectMatch 301 ^/nosotros/?$ https://pm7group.net/nosotros
 RedirectMatch 301 ^/solicita-asesoria/?$ https://pm7group.net/contacto
 RedirectMatch 301 ^/blog/?$ https://pm7group.net/
